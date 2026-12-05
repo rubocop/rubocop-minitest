@@ -27,7 +27,7 @@ module RuboCop
 
         def_node_matcher :assert_match, <<~PATTERN
           {
-            (send nil? :assert (send $_ {:match :match? :=~} $_) $...)
+            (send nil? :assert (send $!nil? {:match :match? :=~} $_) $...)
             (send nil? :assert_operator $_ (sym :=~) $_ $...)
           }
         PATTERN

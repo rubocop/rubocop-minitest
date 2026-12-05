@@ -28,7 +28,7 @@ module RuboCop
 
         def_node_matcher :refute_match, <<~PATTERN
           {
-            (send nil? :refute (send $_ {:match :match? :=~} $_) $...)
+            (send nil? :refute (send $!nil? {:match :match? :=~} $_) $...)
             (send nil? :refute_operator $_ (sym :=~) $_ $...)
             (send nil? :assert_operator $_ (sym :!~) $_ $...)
           }
