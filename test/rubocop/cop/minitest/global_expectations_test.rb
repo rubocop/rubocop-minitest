@@ -347,6 +347,51 @@ class GlobalExpectationsTest < RuboCop::TestCase
       RUBY
     end
 
+    define_method(:"test_registers_offense_when_using_global_#{matcher}_and_proc_block") do
+      assert_offense(<<~RUBY)
+        it 'does something' do
+          proc { n }.#{matcher} 42
+          ^^^^^^^^^^ Use `#{@preferred_method} { n }` instead.
+        end
+      RUBY
+
+      assert_correction(<<~RUBY)
+        it 'does something' do
+          #{@preferred_method} { n }.#{matcher} 42
+        end
+      RUBY
+    end
+
+    define_method(:"test_registers_offense_when_using_global_#{matcher}_and_empty_proc_block") do
+      assert_offense(<<~RUBY)
+        it 'does something' do
+          proc {}.#{matcher} 42
+          ^^^^^^^ Use `#{@preferred_method} {}` instead.
+        end
+      RUBY
+
+      assert_correction(<<~RUBY)
+        it 'does something' do
+          #{@preferred_method} {}.#{matcher} 42
+        end
+      RUBY
+    end
+
+    define_method(:"test_registers_offense_when_using_global_#{matcher}_and_proc_new_block") do
+      assert_offense(<<~RUBY)
+        it 'does something' do
+          Proc.new { n }.#{matcher} 42
+          ^^^^^^^^^^^^^^ Use `#{@preferred_method} { n }` instead.
+        end
+      RUBY
+
+      assert_correction(<<~RUBY)
+        it 'does something' do
+          #{@preferred_method} { n }.#{matcher} 42
+        end
+      RUBY
+    end
+
     define_method(:"test_registers_offense_when_using_global_#{matcher}_and_block_with_global_expectation_inside") do
       assert_offense(<<~RUBY)
         it 'does something' do
