@@ -1,0 +1,1 @@
+* [#375](https://github.com/rubocop/rubocop-minitest/issues/375): Fix an error for `Minitest/AssertMatch` and `Minitest/RefuteMatch` when `match`, `match?` or `=~` is called without a receiver. ([@PRIMITIFA][])
