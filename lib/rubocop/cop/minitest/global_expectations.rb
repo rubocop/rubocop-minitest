@@ -127,8 +127,8 @@ module RuboCop
           receiver = node.receiver
 
           if BLOCK_MATCHERS.include?(node.method_name)
-            body = receiver.lambda? ? receiver.body : receiver
-            "#{preferred_method} { #{body.source} }"
+            body = lambda_or_proc_block?(receiver) ? receiver.body : receiver
+            body ? "#{preferred_method} { #{body.source} }" : "#{preferred_method} {}"
           else
             "#{preferred_method}(#{receiver.source})"
           end
@@ -162,12 +162,16 @@ module RuboCop
         end
 
         def autocorrect_block_matcher(corrector, receiver)
-          if receiver.block_type? && receiver.lambda?
+          if lambda_or_proc_block?(receiver)
             lambda_head = receiver.source_range.with(end_pos: receiver.loc.begin.begin_pos)
             corrector.replace(lambda_head, "#{preferred_method} ")
           else
             corrector.wrap(receiver, "#{preferred_method} { ", ' }')
           end
+        end
+
+        def lambda_or_proc_block?(receiver)
+          receiver.block_type? && receiver.lambda_or_proc?
         end
       end
     end
