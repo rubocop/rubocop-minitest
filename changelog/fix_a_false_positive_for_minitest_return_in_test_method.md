@@ -1,0 +1,1 @@
+* [#379](https://github.com/rubocop/rubocop-minitest/issues/379): Fix a false positive for `Minitest/ReturnInTestMethod` when using `return` inside a method defined in a test method. ([@minilan677-netizen][])
