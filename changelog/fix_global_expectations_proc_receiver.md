@@ -1,0 +1,1 @@
+* [#378](https://github.com/rubocop/rubocop-minitest/pull/378): Fix an incorrect autocorrect for `Minitest/GlobalExpectations` when the receiver of a block matcher is a `proc` or `Proc.new` block. ([@APX403][])
