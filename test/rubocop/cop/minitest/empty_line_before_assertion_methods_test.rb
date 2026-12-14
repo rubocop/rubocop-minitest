@@ -285,6 +285,24 @@ class EmptyLineBeforeAssertionMethodsTest < RuboCop::TestCase
     RUBY
   end
 
+  def test_does_not_register_offense_when_an_assertion_is_a_method_argument
+    assert_no_offenses(<<~RUBY)
+      check(
+        setup,
+        assert_equal(expected, actual)
+      )
+    RUBY
+  end
+
+  def test_does_not_register_offense_when_a_block_with_an_assertion_is_a_safe_navigation_argument
+    assert_no_offenses(<<~RUBY)
+      runner&.check(
+        setup,
+        values.each { |value| assert(value) }
+      )
+    RUBY
+  end
+
   def test_does_not_register_offense_when_using_assertion_method_at_top_of_block_body
     assert_no_offenses(<<~RUBY)
       def test_do_something

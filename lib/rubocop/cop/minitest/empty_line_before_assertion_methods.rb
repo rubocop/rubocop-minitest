@@ -50,7 +50,7 @@ module RuboCop
 
         def accept_previous_line?(previous_line_node, node)
           return true if !previous_line_node.is_a?(RuboCop::AST::Node) ||
-                         previous_line_node.args_type? || node.parent.basic_conditional?
+                         previous_line_node.args_type? || node.parent.basic_conditional? || node.parent.call_type?
 
           assertion_method?(previous_line_node)
         end
