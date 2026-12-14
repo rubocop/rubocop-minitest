@@ -116,4 +116,60 @@ class ReturnInTestMethodTest < RuboCop::TestCase
       end
     RUBY
   end
+
+  def test_does_not_register_offense_when_using_return_inside_singleton_method_defined_in_test_method
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_foo
+          coder = Object.new
+          def coder.dump(value)
+            return if value.nil?
+            value.to_s
+          end
+          assert_equal '1', coder.dump(1)
+        end
+      end
+    RUBY
+  end
+
+  def test_does_not_register_offense_when_using_return_inside_method_defined_in_test_method
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_foo
+          def helper(value)
+            return if value.nil?
+            value.to_s
+          end
+          assert_equal '1', helper(1)
+        end
+      end
+    RUBY
+  end
+
+  def test_registers_offense_when_using_return_after_method_defined_in_test_method
+    assert_offense(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_foo
+          def obj.foo
+            42
+          end
+          return if something?
+          ^^^^^^ Use `skip` instead of `return`.
+          assert_equal 42, obj.foo
+        end
+      end
+    RUBY
+
+    assert_correction(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_foo
+          def obj.foo
+            42
+          end
+          skip if something?
+          assert_equal 42, obj.foo
+        end
+      end
+    RUBY
+  end
 end

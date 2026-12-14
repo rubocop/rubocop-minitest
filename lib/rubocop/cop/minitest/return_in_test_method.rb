@@ -25,7 +25,7 @@ module RuboCop
         MSG = 'Use `skip` instead of `return`.'
 
         def on_return(node)
-          return unless node.ancestors.any? { |parent| test_case?(parent) }
+          return unless test_case?(node.each_ancestor(:any_def).first)
           return if inside_block?(node)
 
           add_offense(node) do |corrector|
