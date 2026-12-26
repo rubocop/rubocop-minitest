@@ -11,6 +11,8 @@
 
 ## master (unreleased)
 
+## 0.42.0 (2026-12-26)
+
 ### New features
 
 * [#374](https://github.com/rubocop/rubocop-minitest/pull/374): Add new `Minitest/ImplicitExpectationHash` cop. ([@bquorning][])

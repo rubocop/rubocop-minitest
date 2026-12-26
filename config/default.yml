@@ -181,7 +181,7 @@ Minitest/ImplicitExpectationHash:
     - '**/*_test.rb'
     - '**/spec/**/*'
     - '**/*_spec.rb'
-  VersionAdded: '<<next>>'
+  VersionAdded: '0.42'
 
 Minitest/LifecycleHooksOrder:
   Description: 'Checks that lifecycle hooks are declared in the order in which they will be executed.'

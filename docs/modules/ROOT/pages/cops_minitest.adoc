@@ -595,7 +595,7 @@ assert_respond_to(self, :do_something)
 [#references-minitestassertrespondto]
 === References
 
-* https://minitest.rubystyle.guide#assert-responds-to-method
+* https://minitest.rubystyle.guide#assert-respond-to
 
 [#minitestassertsame]
 == Minitest/AssertSame
@@ -1069,6 +1069,66 @@ value { musts }.must_raise TypeError
 === References
 
 * https://minitest.rubystyle.guide#global-expectations
+
+[#minitestimplicitexpectationhash]
+== Minitest/ImplicitExpectationHash
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Pending
+| Yes
+| Always (Unsafe)
+| 0.42
+| -
+|===
+
+Checks for expectations whose only argument is a hash without braces.
+
+The behavior of braceless hash arguments to expectations changed in Minitest 6.1. Prior to the change,
+`_(actual).must_equal(a: 1)` compared `actual` with `{a: 1}`. From Minitest 6.1 onwards, `a: 1` is treated as
+keyword arguments, and the expected value becomes `nil`. As a result, `must_equal` fails with
+"Use assert_nil if expecting nil." and `wont_equal` passes silently.
+
+Only the expectations that pass their argument as the expected value of an equality or identity assertion are
+checked: `must_equal`, `wont_equal`, `must_be_same_as`, and `wont_be_same_as`.
+
+[#safety-minitestimplicitexpectationhash]
+=== Safety
+
+This cop's autocorrection is unsafe because it changes how the expectation behaves on Minitest 6.1 and later:
+an expectation that used to pass (e.g. `wont_equal`) may start failing.
+
+[#examples-minitestimplicitexpectationhash]
+=== Examples
+
+[source,ruby]
+----
+# bad
+_(actual).must_equal(a: 1)
+_(actual).wont_equal(a: 1, **other)
+_(actual).must_equal(**expected)
+
+# good
+_(actual).must_equal({a: 1})
+_(actual).wont_equal({a: 1, **other})
+_(actual).must_equal(expected)
+----
+
+[#configurable-attributes-minitestimplicitexpectationhash]
+=== Configurable attributes
+
+|===
+| Name | Default value | Configurable values
+
+| Severity
+| `warning`
+| String
+
+| Include
+| `+**/test/**/*+`, `+**/*_test.rb+`, `+**/spec/**/*+`, `+**/*_spec.rb+`
+| Array
+|===
 
 [#minitestlifecyclehooksorder]
 == Minitest/LifecycleHooksOrder
