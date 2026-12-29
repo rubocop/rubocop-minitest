@@ -30,7 +30,7 @@ module RuboCop
         def_node_matcher :nil_assertion, <<~PATTERN
           {
             (send nil? :assert_equal nil $_ $...)
-            (send nil? :assert (send $_ :nil?) $...)
+            (send nil? :assert (send $!nil? :nil?) $...)
             (send nil? :assert_predicate $_ (sym :nil?) $...)
           }
         PATTERN

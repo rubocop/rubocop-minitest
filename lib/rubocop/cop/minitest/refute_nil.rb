@@ -30,7 +30,7 @@ module RuboCop
         def_node_matcher :nil_refutation, <<~PATTERN
           {
             (send nil? :refute_equal nil $_ $...)
-            (send nil? :refute (send $_ :nil?) $...)
+            (send nil? :refute (send $!nil? :nil?) $...)
             (send nil? :refute_predicate $_ (sym :nil?) $...)
           }
         PATTERN

@@ -25,14 +25,14 @@ module RuboCop
 
         def_node_matcher :refute_with_equal?, <<~PATTERN
           (send nil? :refute
-            $(send $_ :equal? $_)
+            $(send $!nil? :equal? $_)
             $_?)
         PATTERN
 
         def_node_matcher :refute_equal_with_object_id?, <<~PATTERN
           (send nil? :refute_equal
-            (send $_ :object_id)
-            (send $_ :object_id)
+            (send $!nil? :object_id)
+            (send $!nil? :object_id)
             $_?)
         PATTERN
 
