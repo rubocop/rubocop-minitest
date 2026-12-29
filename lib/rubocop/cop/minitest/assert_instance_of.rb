@@ -27,7 +27,7 @@ module RuboCop
 
         def_node_matcher :instance_of_assertion?, <<~PATTERN
           {
-            (send nil? :assert (send $_ :instance_of? $const) $_?)
+            (send nil? :assert (send $!nil? :instance_of? $const) $_?)
             (send nil? :assert_equal $const (send $_ :class) $_?)
           }
         PATTERN

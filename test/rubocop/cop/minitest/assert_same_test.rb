@@ -124,4 +124,26 @@ class AssertSameTest < RuboCop::TestCase
       end
     RUBY
   end
+
+  def test_does_not_register_offense_when_using_assert_with_receiverless_equal_call
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          assert(equal?(object))
+          assert(equal?(object), 'message')
+        end
+      end
+    RUBY
+  end
+
+  def test_does_not_register_offense_when_using_assert_with_receiverless_object_id_call
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          assert_equal(object_id, object.object_id)
+          assert_equal(object.object_id, object_id)
+        end
+      end
+    RUBY
+  end
 end

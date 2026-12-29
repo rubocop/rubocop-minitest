@@ -138,4 +138,15 @@ class RefuteInstanceOfTest < RuboCop::TestCase
       end
     RUBY
   end
+
+  def test_does_not_register_offense_when_using_refute_with_receiverless_instance_of_call
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          refute(instance_of?(SomeClass))
+          refute(instance_of?(SomeClass), 'message')
+        end
+      end
+    RUBY
+  end
 end

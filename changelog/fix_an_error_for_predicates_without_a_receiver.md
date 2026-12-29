@@ -1,0 +1,1 @@
+* [#384](https://github.com/rubocop/rubocop-minitest/pull/384): Fix an error for `Minitest/AssertNil`, `Minitest/RefuteNil`, `Minitest/AssertInstanceOf`, `Minitest/RefuteInstanceOf`, `Minitest/AssertSame`, and `Minitest/RefuteSame` when the predicate method is called without a receiver. ([@ultradevx][])

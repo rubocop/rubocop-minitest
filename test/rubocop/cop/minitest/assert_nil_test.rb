@@ -161,6 +161,17 @@ class AssertNilTest < RuboCop::TestCase
     RUBY
   end
 
+  def test_does_not_register_offense_when_using_assert_with_receiverless_nil_call
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          assert(nil?)
+          assert(nil?, 'message')
+        end
+      end
+    RUBY
+  end
+
   def test_does_not_register_offense_when_using_assert_nil_method
     assert_no_offenses(<<~RUBY)
       class FooTest < Minitest::Test
