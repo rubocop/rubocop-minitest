@@ -66,6 +66,8 @@ module RuboCop
         MSG = '`ensure` is called even though the test is skipped.'
 
         def on_ensure(node)
+          return unless node.branch
+
           skip = find_skip(node)
 
           return if skip.nil? || use_skip_in_rescue?(skip) || valid_conditional_skip?(skip, node)
@@ -87,7 +89,7 @@ module RuboCop
 
         def valid_conditional_skip?(skip_method, ensure_node)
           if_node = skip_method.ancestors.detect(&:if_type?)
-          return false unless ensure_node.branch.if_type?
+          return false unless if_node && ensure_node.branch.if_type?
 
           match_keyword = ensure_node.branch.if? ? if_node.if? : if_node.unless?
           match_keyword && ensure_node.branch.condition == if_node.condition

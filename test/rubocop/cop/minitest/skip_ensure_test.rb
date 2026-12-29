@@ -128,4 +128,41 @@ class SkipEnsureTest < RuboCop::TestCase
       end
     RUBY
   end
+
+  def test_registers_offense_when_unconditional_skip_with_if_in_ensure
+    assert_offense(<<~RUBY)
+      def test_skip
+        skip 'This test is skipped.'
+
+        assert do_something
+      ensure
+      ^^^^^^ `ensure` is called even though the test is skipped.
+        do_teardown if condition
+      end
+    RUBY
+  end
+
+  def test_registers_offense_when_unconditional_skip_with_unless_in_ensure
+    assert_offense(<<~RUBY)
+      def test_skip
+        skip 'This test is skipped.'
+
+        assert do_something
+      ensure
+      ^^^^^^ `ensure` is called even though the test is skipped.
+        do_teardown unless condition
+      end
+    RUBY
+  end
+
+  def test_does_not_register_offense_when_ensure_is_empty
+    assert_no_offenses(<<~RUBY)
+      def test_skip
+        skip 'This test is skipped.'
+
+        assert do_something
+      ensure
+      end
+    RUBY
+  end
 end
