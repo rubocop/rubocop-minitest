@@ -1,0 +1,1 @@
+* [#336](https://github.com/rubocop/rubocop-minitest/issues/336): Fix `Minitest/SkipEnsure` to accept an `ensure` that runs only when the test runs, and to register an offense for one that also runs when the test is skipped. ([@koic][])

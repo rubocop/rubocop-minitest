@@ -88,11 +88,37 @@ module RuboCop
         end
 
         def valid_conditional_skip?(skip_method, ensure_node)
-          if_node = skip_method.ancestors.detect(&:if_type?)
-          return false unless if_node && ensure_node.branch.if_type?
+          skip_condition, skipped_when_truthy = find_skip_condition(skip_method)
+          teardown_condition, teardown_when_truthy, teardown_when_falsy = conditional_branches(ensure_node.branch)
+          return false if skip_condition.nil? || skip_condition != teardown_condition
 
-          match_keyword = ensure_node.branch.if? ? if_node.if? : if_node.unless?
-          match_keyword && ensure_node.branch.condition == if_node.condition
+          skipped_when_truthy ? teardown_when_truthy.nil? : teardown_when_falsy.nil?
+        end
+
+        def find_skip_condition(skip_method)
+          child = skip_method
+
+          skip_method.each_ancestor do |node|
+            if node.if_type? && !node.condition.equal?(child)
+              return [node.condition, conditional_branches(node)[1].equal?(child)]
+            elsif node.type?(:and, :or) && node.rhs.equal?(child)
+              return [node.lhs, node.and_type?]
+            end
+
+            child = node
+          end
+
+          nil
+        end
+
+        def conditional_branches(node)
+          if node.if_type?
+            node.children
+          elsif node.and_type?
+            [node.lhs, node.rhs, nil]
+          elsif node.or_type?
+            [node.lhs, nil, node.rhs]
+          end
         end
       end
     end
