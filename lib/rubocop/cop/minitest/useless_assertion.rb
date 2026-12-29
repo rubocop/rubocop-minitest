@@ -56,8 +56,7 @@ module RuboCop
           when :assert_includes, :refute_includes
             expected && empty_composite?(expected)
           when :assert_silent
-            block_node = node.parent
-            block_node&.body.nil?
+            node.block_literal? && node.block_node.body.nil?
           else
             false
           end

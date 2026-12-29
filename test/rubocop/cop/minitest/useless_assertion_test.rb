@@ -151,6 +151,15 @@ class UselessAssertionTest < RuboCop::TestCase
     RUBY
   end
 
+  def test_assert_silent_no_offenses_when_using_block_argument
+    assert_no_offenses(<<~RUBY)
+      def assert_quiet_and_valid(record, &block)
+        assert record.valid?
+        assert_silent(&block)
+      end
+    RUBY
+  end
+
   def test_ignores_useless_assertion_called_on_receiver
     assert_no_offenses(<<~RUBY)
       foo.assert(true)
