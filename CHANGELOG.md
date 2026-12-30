@@ -11,6 +11,12 @@
 
 ## master (unreleased)
 
+### Bug fixes
+
+* [#385](https://github.com/rubocop/rubocop-minitest/pull/385): Fix an error for `Minitest/UselessAssertion` when `assert_silent` has no literal block. ([@cjjoel][])
+* [#384](https://github.com/rubocop/rubocop-minitest/pull/384): Fix an error for `Minitest/AssertNil`, `Minitest/RefuteNil`, `Minitest/AssertInstanceOf`, `Minitest/RefuteInstanceOf`, `Minitest/AssertSame`, and `Minitest/RefuteSame` when the predicate method is called without a receiver. ([@ultradevx][])
+* [#169](https://github.com/rubocop/rubocop-minitest/issues/169): Fix an error in `Minitest/SkipEnsure` when an unconditional skip is followed by a conditional or empty `ensure` clause. ([@CoolCoder54323][])
+
 ## 0.42.0 (2026-12-26)
 
 ### New features
@@ -726,3 +732,6 @@
 [@Starlexxx]: https://github.com/Starlexxx
 [@APX403]: https://github.com/APX403
 [@bbatsov]: https://github.com/bbatsov
+[@cjjoel]: https://github.com/cjjoel
+[@ultradevx]: https://github.com/ultradevx
+[@CoolCoder54323]: https://github.com/CoolCoder54323

@@ -1,1 +1,0 @@
-* [#169](https://github.com/rubocop/rubocop-minitest/issues/169): Fix an error in `Minitest/SkipEnsure` when an unconditional skip is followed by a conditional or empty `ensure` clause. ([@CoolCoder54323][])
