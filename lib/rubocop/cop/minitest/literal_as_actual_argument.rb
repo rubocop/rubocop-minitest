@@ -24,6 +24,10 @@ module RuboCop
         MSG = 'Replace the literal with the first argument.'
         RESTRICT_ON_SEND = %i[assert_equal].freeze
 
+        def self.autocorrect_incompatible_with
+          [Style::MethodCallWithArgsParentheses]
+        end
+
         def on_send(node)
           return unless node.method?(:assert_equal)
 

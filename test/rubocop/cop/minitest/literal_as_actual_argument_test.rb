@@ -98,6 +98,10 @@ class LiteralAsActualArgumentTest < RuboCop::TestCase
     RUBY
   end
 
+  def test_autocorrect_is_incompatible_with_style_method_call_with_args_parentheses
+    assert_includes(cop_class.autocorrect_incompatible_with, RuboCop::Cop::Style::MethodCallWithArgsParentheses)
+  end
+
   def test_does_not_register_offense_when_actual_is_not_literal
     assert_no_offenses(<<~RUBY)
       class FooTest < Minitest::Test
