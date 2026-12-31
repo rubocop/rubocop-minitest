@@ -5,6 +5,8 @@ module RuboCop
     module Minitest
       # Enforces to use `refute_empty` instead of using `refute(object.empty?)`.
       #
+      # Calls with safe navigation are ignored, because `refute_empty` fails when the object is `nil`.
+      #
       # @example
       #   # bad
       #   refute(object.empty?)
@@ -23,7 +25,7 @@ module RuboCop
         def on_send(node)
           return unless node.method?(:refute)
           return unless node.first_argument.respond_to?(:method?) && node.first_argument.method?(:empty?)
-          return unless node.first_argument.arguments.empty?
+          return if node.first_argument.csend_type? || node.first_argument.arguments.any?
 
           add_offense(node, message: offense_message(node.arguments)) do |corrector|
             autocorrect(corrector, node, node.arguments)

@@ -1,0 +1,1 @@
+* [#387](https://github.com/rubocop/rubocop-minitest/pull/387): Fix an incorrect autocorrect for `Minitest/RefuteEmpty`, `Minitest/RefuteIncludes`, and `Minitest/RefutePredicate` when the predicate method is called with safe navigation. ([@buihdk][])

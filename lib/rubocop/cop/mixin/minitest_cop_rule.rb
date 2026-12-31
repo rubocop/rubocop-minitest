@@ -26,9 +26,13 @@ module RuboCop
       #                                  the default name.
       # @param inverse [Boolean, String] An optional param. Order of arguments replaced by autocorrection.
       #                                  If string is passed, it becomes a predicate method for the first argument node.
+      # @param ignore_safe_navigation [Boolean] An optional param. If `true`, target methods called with `&.` are
+      #                                         ignored. Use it when the preferred method fails for a `nil` receiver.
       # @api private
       #
-      def define_rule(assertion_method, target_method:, preferred_method: nil, inverse: false)
+      def define_rule(
+        assertion_method, target_method:, preferred_method: nil, inverse: false, ignore_safe_navigation: false
+      )
         target_methods = Array(target_method)
         if target_methods.size > 1 && preferred_method.nil?
           raise ArgumentError, '`:preferred_method` keyword argument must be used if using more than one target method.'
@@ -48,6 +52,7 @@ module RuboCop
 
             receiver = node.arguments.first
             return unless receiver&.call_type?
+            return if #{ignore_safe_navigation} && receiver.csend_type?
             return if #{target_methods}.none? { |target_method| receiver.method?(target_method) }
             return unless single_positional_argument?(receiver)
 
