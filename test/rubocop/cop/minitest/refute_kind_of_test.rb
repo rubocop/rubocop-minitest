@@ -88,4 +88,23 @@ class RefuteKindOfTest < RuboCop::TestCase
       end
     RUBY
   end
+
+  def test_registers_offense_when_using_refute_with_kind_of_and_safe_navigation
+    assert_offense(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          refute(object&.kind_of?(SomeClass))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer using `refute_kind_of(SomeClass, object)`.
+        end
+      end
+    RUBY
+
+    assert_correction(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          refute_kind_of(SomeClass, object)
+        end
+      end
+    RUBY
+  end
 end

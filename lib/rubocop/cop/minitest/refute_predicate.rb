@@ -6,6 +6,8 @@ module RuboCop
       # Enforces the test to use `refute_predicate`
       # instead of using `refute(obj.a_predicate_method?)`.
       #
+      # Calls with safe navigation are ignored, because `refute_predicate` fails when the object is `nil`.
+      #
       # @example
       #   # bad
       #   refute(obj.one?)
@@ -21,7 +23,13 @@ module RuboCop
         extend AutoCorrector
 
         MSG = 'Prefer using `refute_predicate(%<new_arguments>s)`.'
-        RESTRICT_ON_SEND = %i[refute].freeze # rubocop:disable InternalAffairs/UselessRestrictOnSend
+        RESTRICT_ON_SEND = %i[refute].freeze
+
+        def on_send(node)
+          return if node.first_argument&.csend_type?
+
+          super
+        end
 
         private
 

@@ -96,4 +96,14 @@ class RefuteEmptyTest < RuboCop::TestCase
       end
     RUBY
   end
+
+  def test_does_not_register_offense_when_using_refute_with_empty_and_safe_navigation
+    assert_no_offenses(<<~RUBY)
+      class FooTest < Minitest::Test
+        def test_do_something
+          refute(somestuff&.empty?)
+        end
+      end
+    RUBY
+  end
 end
