@@ -195,6 +195,12 @@ Minitest/LiteralAsActualArgument:
   Enabled: 'pending'
   VersionAdded: '0.10'
 
+Minitest/MissingSuperInLifecycleHook:
+  Description: 'Checks that lifecycle hooks call `super`.'
+  StyleGuide: 'https://minitest.rubystyle.guide/#hooks'
+  Enabled: pending
+  VersionAdded: '<<next>>'
+
 Minitest/MultipleAssertions:
   Description: 'This cop checks if test cases contain too many assertion calls.'
   Enabled: 'pending'
