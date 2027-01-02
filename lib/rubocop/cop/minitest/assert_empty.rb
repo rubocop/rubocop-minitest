@@ -5,6 +5,9 @@ module RuboCop
     module Minitest
       # Enforces the test to use `assert_empty` instead of using `assert(object.empty?)`.
       #
+      # Calls with safe navigation are ignored, because `assert_empty` checks the object itself
+      # rather than `nil` returned by `&.` when the object is `nil`.
+      #
       # @example
       #   # bad
       #   assert(object.empty?)
@@ -23,7 +26,7 @@ module RuboCop
         def on_send(node)
           return unless node.method?(:assert)
           return unless node.first_argument.respond_to?(:method?) && node.first_argument.method?(:empty?)
-          return unless node.first_argument.arguments.empty?
+          return if node.first_argument.csend_type? || node.first_argument.arguments.any?
 
           add_offense(node, message: offense_message(node.arguments)) do |corrector|
             autocorrect(corrector, node, node.arguments)

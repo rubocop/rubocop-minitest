@@ -6,6 +6,9 @@ module RuboCop
       # Enforces the use of `refute_kind_of(Class, object)`
       # over `refute(object.kind_of?(Class))`.
       #
+      # Calls with safe navigation are ignored, because `refute(object&.kind_of?(Object))` passes
+      # when the object is `nil`, but `refute_kind_of(Object, object)` fails.
+      #
       # @example
       #   # bad
       #   refute(object.kind_of?(Class))

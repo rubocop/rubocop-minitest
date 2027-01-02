@@ -20,8 +20,7 @@ module RuboCop
       class RefuteIncludes < Base
         extend MinitestCopRule
 
-        define_rule :refute, target_method: %i[include? member?], preferred_method: :refute_includes,
-                             ignore_safe_navigation: true
+        define_rule :refute, target_method: %i[include? member?], preferred_method: :refute_includes
       end
     end
   end

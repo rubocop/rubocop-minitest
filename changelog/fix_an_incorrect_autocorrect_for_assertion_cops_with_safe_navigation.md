@@ -1,0 +1,1 @@
+* [#389](https://github.com/rubocop/rubocop-minitest/pull/389): Fix an incorrect autocorrect for `Minitest/AssertEmpty`, `Minitest/AssertIncludes`, `Minitest/AssertKindOf`, `Minitest/AssertPredicate`, `Minitest/AssertRespondTo`, `Minitest/RefuteKindOf`, and `Minitest/RefuteRespondTo` when the method is called with safe navigation. ([@koic][])

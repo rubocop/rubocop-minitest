@@ -10,6 +10,8 @@ module RuboCop
 
         def on_send(node)
           return if node.first_argument&.any_block_type?
+          # `object&.predicate?` and `assert_predicate(object, :predicate?)` agree only when `object` is not `nil`.
+          return if node.first_argument&.csend_type?
           return unless predicate_method?(node.first_argument)
           return unless node.first_argument.arguments.none?
 

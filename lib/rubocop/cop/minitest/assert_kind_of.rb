@@ -6,6 +6,9 @@ module RuboCop
       # Enforces the test to use `assert_kind_of(Class, object)`
       # over `assert(object.kind_of?(Class))`.
       #
+      # Calls with safe navigation are ignored, because `assert(object&.kind_of?(Object))` fails
+      # when the object is `nil`, but `assert_kind_of(Object, object)` passes.
+      #
       # @example
       #   # bad
       #   assert(object.kind_of?(Class))
