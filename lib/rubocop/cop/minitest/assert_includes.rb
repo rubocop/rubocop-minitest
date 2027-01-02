@@ -6,6 +6,9 @@ module RuboCop
       # Enforces the test to use `assert_includes`
       # instead of using `assert(collection.include?(object))`.
       #
+      # Calls with safe navigation are ignored, because `assert_includes` checks the collection itself
+      # rather than `nil` returned by `&.` when the collection is `nil`.
+      #
       # @example
       #   # bad
       #   assert(collection.include?(object))

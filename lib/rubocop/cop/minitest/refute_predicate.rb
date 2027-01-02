@@ -23,13 +23,7 @@ module RuboCop
         extend AutoCorrector
 
         MSG = 'Prefer using `refute_predicate(%<new_arguments>s)`.'
-        RESTRICT_ON_SEND = %i[refute].freeze
-
-        def on_send(node)
-          return if node.first_argument&.csend_type?
-
-          super
-        end
+        RESTRICT_ON_SEND = %i[refute].freeze # rubocop:disable InternalAffairs/UselessRestrictOnSend
 
         private
 

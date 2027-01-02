@@ -6,6 +6,9 @@ module RuboCop
       # Enforces the use of `assert_respond_to(object, :do_something)`
       # over `assert(object.respond_to?(:do_something))`.
       #
+      # Calls with safe navigation are ignored, because `assert(object&.respond_to?(:to_s))` fails
+      # when the object is `nil`, but `assert_respond_to(object, :to_s)` passes.
+      #
       # @example
       #   # bad
       #   assert(object.respond_to?(:do_something))

@@ -6,6 +6,9 @@ module RuboCop
       # Enforces the test to use `refute_respond_to(object, :do_something)`
       # over `refute(object.respond_to?(:do_something))`.
       #
+      # Calls with safe navigation are ignored, because `refute(object&.respond_to?(:to_s))` passes
+      # when the object is `nil`, but `refute_respond_to(object, :to_s)` fails.
+      #
       # @example
       #   # bad
       #   refute(object.respond_to?(:do_something))

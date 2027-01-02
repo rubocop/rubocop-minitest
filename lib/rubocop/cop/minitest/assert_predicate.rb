@@ -6,6 +6,9 @@ module RuboCop
       # Enforces the test to use `assert_predicate`
       # instead of using `assert(obj.a_predicate_method?)`.
       #
+      # Calls with safe navigation are ignored, because `assert(obj&.frozen?)` fails
+      # when the object is `nil`, but `assert_predicate(obj, :frozen?)` passes.
+      #
       # @example
       #   # bad
       #   assert(obj.one?)
